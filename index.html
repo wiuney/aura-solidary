@@ -3,780 +3,517 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AURA SOLIDARY</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>AURA SOLIDARY 3D</title>
 <style>
-:root {
-  --green:#102c25;
-  --green2:#1b4034;
-  --gold:#dfc078;
-  --cream:#f5ecd9;
-  --muted:#b8c8be;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:var(--green);
-  color:white;
-  font-family:Arial,sans-serif;
-  line-height:1.6;
-}
-header {
-  background:#102c25;
-  padding:18px 5%;
-  border-bottom:1px solid #ffffff22;
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-nav {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:15px;
-}
-.logo {
-  color:var(--gold);
-  font-weight:900;
-  font-size:22px;
-  letter-spacing:2px;
-}
-nav a {
-  color:white;
-  text-decoration:none;
-  margin:5px;
-  font-size:13px;
-}
-nav a:hover {color:var(--gold)}
-.container {
-  width:92%;
-  max-width:1100px;
-  margin:auto;
-}
-section {padding:55px 0}
-.hero {
-  text-align:center;
-  padding:85px 5%;
-  background:radial-gradient(ellipse at top,#315e49,var(--green));
-}
-h1 {
-  font-size:clamp(38px,6vw,65px);
-  line-height:1.1;
-}
-h1 span,.gold {color:var(--gold)}
-.muted {color:var(--muted)}
-.btn {
-  display:inline-block;
-  padding:12px 18px;
-  border:0;
-  border-radius:8px;
-  background:var(--gold);
-  color:var(--green);
-  font-weight:bold;
-  cursor:pointer;
-  margin:5px;
-}
-.btn:hover {opacity:.85}
-.panel,.card {
-  background:var(--green2);
-  border:1px solid #ffffff20;
-  border-radius:15px;
-  padding:22px;
-}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-  gap:16px;
-}
-.heading {
-  text-align:center;
-  margin-bottom:30px;
-}
-.avatar {
-  width:100px;
-  height:100px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  margin:15px auto;
-  background:linear-gradient(145deg,#e2c37c,#94713b);
-  font-size:55px;
-}
-.stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  margin:15px 0;
-}
-.stat {
-  background:#ffffff12;
-  padding:12px;
-  text-align:center;
-  border-radius:8px;
-}
-.stat strong {
-  display:block;
-  color:var(--gold);
-  font-size:23px;
-}
-.progress {
-  height:10px;
-  background:#ffffff25;
-  border-radius:20px;
-  overflow:hidden;
-}
-.progress span {
-  display:block;
-  height:100%;
-  background:var(--gold);
-}
-input,select,textarea {
-  width:100%;
-  padding:12px;
-  margin:6px 0 13px;
-  border:1px solid #ffffff40;
-  border-radius:8px;
-  background:#0c261e;
-  color:white;
-  font:inherit;
-}
-label {
-  display:block;
-  font-weight:bold;
-  font-size:13px;
-}
-.notice {
-  padding:12px;
-  border:1px solid #dfc07855;
-  border-radius:8px;
-  color:#e7d39f;
-  font-size:12px;
-  margin:12px 0;
-}
-.light {
-  background:var(--cream);
-  color:var(--green);
-}
-.light .card {
-  background:white;
-  color:var(--green);
-}
-.light .muted {color:#53665c}
-.rank {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:12px;
-  border-bottom:1px solid #ffffff25;
-}
-.rank .avatar {
-  width:45px;
-  height:45px;
-  font-size:25px;
-  margin:0;
-}
-.rank-info {flex:1}
-.rank-info small {
-  display:block;
-  color:var(--muted);
-}
-.candidate {
-  border-bottom:1px solid #ffffff25;
-  padding:15px 0;
-}
-footer {
-  text-align:center;
-  padding:30px;
-  color:var(--muted);
-  border-top:1px solid #ffffff25;
-}
-@media(max-width:700px) {
-  nav {justify-content:center}
-  nav a {font-size:12px}
-}
+*{box-sizing:border-box}
+body{margin:0;background:#101c19;color:white;font-family:Arial,sans-serif;overflow:hidden}
+button,input,select{font:inherit}
+button{border:0;border-radius:8px;padding:12px 17px;background:#d9b96b;color:#102c25;font-weight:bold;cursor:pointer}
+input,select{width:100%;padding:12px;margin:7px 0 15px;border:1px solid #526b5f;border-radius:8px;background:#102c25;color:white}
+label{font-size:13px;color:#d9b96b}
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at top,#285442,#102c25 70%);z-index:10;overflow:auto}
+.panel{width:min(440px,100%);background:#18392f;border:1px solid #d9b96b55;border-radius:17px;padding:25px;box-shadow:0 15px 50px #0008}
+.logo{color:#d9b96b;font-size:25px;font-weight:900;letter-spacing:3px}
+.subtitle{color:#c2d0c7;font-size:14px}
+.hidden{display:none!important}
+#game{position:fixed;inset:0}
+#world{width:100%;height:100%;display:block}
+#hud{position:absolute;inset:0;pointer-events:none}
+.hudbox{position:absolute;background:#102c25df;border:1px solid #d9b96b77;border-radius:10px;padding:10px 14px;font-size:13px}
+#profile{top:12px;left:12px}
+#money{top:12px;right:12px;color:#f3d78d}
+#mission{top:95px;left:12px;max-width:260px}
+#controls{position:absolute;bottom:18px;left:15px;right:15px;display:flex;justify-content:space-between;align-items:end;pointer-events:none}
+#moveButtons{display:grid;grid-template-columns:repeat(3,48px);gap:5px;pointer-events:auto}
+#moveButtons button,#actionButtons button{width:48px;height:48px;padding:0;background:#102c25d9;color:white;border:1px solid #d9b96b}
+#actionButtons{display:flex;gap:8px;pointer-events:auto}
+#actionButtons button{width:auto;padding:0 13px}
+#message{position:absolute;bottom:110px;left:50%;transform:translateX(-50%);background:#102c25ed;border:1px solid #d9b96b;border-radius:10px;padding:12px 18px;max-width:90%;text-align:center;display:none}
+#menu{position:absolute;right:12px;top:75px;pointer-events:auto;display:flex;gap:7px;flex-direction:column}
+#menu button{padding:9px;font-size:12px}
+#shop{position:absolute;inset:0;background:#000b;display:flex;justify-content:center;align-items:center;padding:15px;pointer-events:auto}
+.shopbox{width:min(380px,100%);background:#18392f;padding:22px;border-radius:15px;border:1px solid #d9b96b}
+#touchHint{position:absolute;bottom:95px;right:15px;color:white;font-size:11px;text-shadow:1px 1px 3px black}
+@media(min-width:850px){#moveButtons button{width:55px;height:55px}}
 </style>
 </head>
 <body>
 
-<header>
-<nav class="container">
-  <div class="logo">AURA SOLIDARY</div>
-  <div>
-    <a href="#jogador">JOGADOR</a>
-    <a href="#flex">AURA FLEX</a>
-    <a href="#ajudar">AJUDAR</a>
-    <a href="#pedido">PRECISO DE AJUDA</a>
-    <a href="#admin">ADMIN</a>
-  </div>
-</nav>
-</header>
-
-<main>
-
-<section class="hero">
-<div class="container">
-  <p class="gold">UM MOVIMENTO DE SOLIDARIEDADE</p>
-  <h1>Joga com propósito.<br>
-  <span>Transforma vidas.</span></h1>
-  <p class="muted">
-    Cria o teu jogador, cumpre missões solidárias,
-    sobe de nível e ajuda pessoas que precisam.
-  </p>
-  <a class="btn" href="#jogador">CRIAR JOGADOR</a>
-  <a class="btn" href="#flex">AURA FLEX COMMUNITY</a>
-</div>
-</section>
-
-<!-- JOGADOR -->
-<section id="jogador">
-<div class="container">
-<div class="heading">
-  <p class="gold">A TUA IDENTIDADE</p>
-  <h2>Cria o teu jogador</h2>
-  <p class="muted">Personaliza o teu boneco e começa a tua jornada.</p>
-</div>
-
-<div class="grid">
-<div class="panel" style="text-align:center">
-  <div class="avatar" id="avatarView">🦸🏿</div>
-  <h2 id="playerView">Jogador visitante</h2>
-  <p class="gold" id="levelView">Nível 1</p>
-
-  <div class="stats">
-    <div class="stat">
-      <strong id="xpView">0</strong>XP
-    </div>
-    <div class="stat">
-      <strong id="helpView">0</strong>Ajudas
-    </div>
-    <div class="stat">
-      <strong id="moneyView">0</strong>Kz demo
-    </div>
-  </div>
-
-  <div class="progress">
-    <span id="bar" style="width:0%"></span>
-  </div>
-  <p class="muted" id="progressText">0 / 100 XP</p>
-</div>
-
+<div id="register" class="screen">
 <div class="panel">
-<h3 class="gold">Personalizar jogador</h3>
-
-<form id="playerForm">
-<label>Nome de jogador</label>
-<input id="nickname" required placeholder="Ex.: Esperança47">
-
-<label>Escolhe a aparência</label>
-<select id="avatar">
-  <option>🦸🏿</option>
-  <option>🦸🏽</option>
-  <option>🧑🏿‍🚀</option>
-  <option>🧑🏽‍🎤</option>
-  <option>🧑🏿‍🎨</option>
-  <option>🦸🏻</option>
+<div class="logo">AURA SOLIDARY</div>
+<p class="subtitle">Jogar. Partilhar. Transformar.</p>
+<h2>Cria o teu jogador</h2>
+<form id="registerForm">
+<label>Nome do jogador</label>
+<input id="playerName" required maxlength="20" placeholder="Ex.: Niklaus47">
+<label>Escolhe o teu personagem</label>
+<select id="skin">
+<option value="#8b573b">Pele castanha</option>
+<option value="#b87950">Pele morena</option>
+<option value="#e0aa83">Pele clara</option>
+<option value="#422b22">Pele escura</option>
 </select>
-
-<label>Estilo de roupa</label>
+<label>Cor da roupa</label>
+<select id="clothes">
+<option value="#202c45">Azul</option>
+<option value="#151515">Preto</option>
+<option value="#e5e5e5">Branco</option>
+<option value="#9a2934">Vermelho</option>
+<option value="#276344">Verde</option>
+<option value="#d9b96b">Dourado</option>
+</select>
+<label>Estilo</label>
 <select id="style">
-  <option>Streetwear</option>
-  <option>Desportivo</option>
-  <option>Clássico</option>
-  <option>Explorador</option>
+<option>Streetwear</option>
+<option>Desportivo</option>
+<option>Casual</option>
 </select>
-
-<label>Email demonstrativo</label>
-<input id="email" type="email" placeholder="email@exemplo.com">
-
-<label>Palavra-passe demonstrativa</label>
-<input id="password" type="password" placeholder="Não uses uma palavra-passe real">
-
-<div class="notice">
-  Conta simulada. Não introduzas palavras-passe verdadeiras.
-  A versão oficial terá autenticação segura.
-</div>
-
-<button class="btn">GUARDAR JOGADOR</button>
-<button type="button" class="btn" onclick="logout()">SAIR</button>
+<button type="submit" style="width:100%">CRIAR PERSONAGEM E JOGAR</button>
 </form>
-</div>
-</div>
-</div>
-</section>
-
-<!-- AURA FLEX -->
-<section class="light" id="flex">
-<div class="container">
-<div class="heading">
-  <p class="gold">COMPETIÇÃO COM PROPÓSITO</p>
-  <h2>AURA FLEX COMMUNITY</h2>
-  <p class="muted">
-    Quem mobiliza mais ajuda confirmada conquista o topo.
-  </p>
-</div>
-
-<div class="grid">
-<div class="card">
-  <h3>👑 Líder atual</h3>
-  <h2 id="leader">A definir</h2>
-  <p id="leaderValue">0 Kz demo</p>
-</div>
-
-<div class="card">
-  <h3>⚔️ Batalhas solidárias</h3>
-  <p>
-    Os jogadores apoiam pessoas e missões aprovadas.
-    As contribuições verificadas contam para o ranking.
-  </p>
-</div>
-
-<div class="card">
-  <h3>🏆 Honra e impacto</h3>
-  <p>
-    O ranking reconhece a solidariedade.
-    Não existem vantagens por pagar para jogar.
-  </p>
+<p class="subtitle">Versão de demonstração. O perfil fica guardado neste navegador. Ainda não existe autenticação real.</p>
 </div>
 </div>
 
-<div class="panel" style="margin-top:20px">
-<h3>Classificação da comunidade</h3>
-<div id="ranking"></div>
+<div id="game" class="hidden">
+<canvas id="world"></canvas>
+<div id="hud">
+<div id="profile" class="hudbox">
+<strong id="hudName">Jogador</strong><br>
+Nível <span id="hudLevel">1</span> · XP <span id="hudXP">0</span>
+</div>
+<div id="money" class="hudbox">🪙 <span id="hudMoney">100</span> AURA</div>
+<div id="mission" class="hudbox">
+<strong>MISSÃO ATUAL</strong><br>
+Encontra o representante comunitário.
+</div>
+<div id="menu">
+<button onclick="openShop()">👕 LOJA</button>
+<button onclick="showHouse()">🏠 CASA</button>
+<button onclick="showStats()">📊 PERFIL</button>
+<button onclick="leaveGame()">SAIR</button>
+</div>
+<div id="controls">
+<div id="moveButtons">
+<span></span><button data-move="forward">▲</button><span></span>
+<button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button>
+</div>
+<div id="actionButtons">
+<button onclick="interact()">AÇÃO</button>
+<button onclick="jump()">SALTAR</button>
 </div>
 </div>
-</section>
-
-<!-- AJUDAR -->
-<section id="ajudar">
-<div class="container">
-<div class="heading">
-  <p class="gold">ESCOLHE A TUA MISSÃO</p>
-  <h2>Ajuda alguém</h2>
-  <p class="muted">
-    Consulta pessoas cujos pedidos foram aprovados.
-  </p>
-</div>
-
-<div class="notice">
-  Demonstração: não envies dinheiro nem dados bancários.
-  Nenhum pagamento é realizado.
-</div>
-
-<div class="grid" id="approved"></div>
-
-<div class="panel" style="margin-top:20px">
-<h3 class="gold">Registar ajuda demonstrativa</h3>
-
-<form id="helpForm">
-<label>Pessoa aprovada</label>
-<select id="target"></select>
-
-<label>Tipo de ajuda</label>
-<select id="helpType">
-  <option>Contribuição monetária simulada</option>
-  <option>Alimentos</option>
-  <option>Vestuário e calçado</option>
-  <option>Material escolar</option>
-  <option>Serviço / voluntariado</option>
-</select>
-
-<label>Forma de contribuição</label>
-<select id="method">
-  <option>Multicaixa Express</option>
-  <option>Transferência bancária</option>
-  <option>Entrega presencial</option>
-  <option>Voluntariado</option>
-</select>
-
-<label>Valor ilustrativo em Kz</label>
-<input id="amount" type="number" min="0" value="1000">
-
-<button class="btn">REGISTAR AJUDA DEMO (+50 XP)</button>
-</form>
-</div>
-</div>
-</section>
-
-<!-- PEDIDO DE AJUDA -->
-<section class="light" id="pedido">
-<div class="container">
-<div class="heading">
-  <p class="gold">PEDIR APOIO COM DIGNIDADE</p>
-  <h2>Precisas de ajuda?</h2>
-  <p class="muted">
-    Envia a tua candidatura para análise da equipa.
-  </p>
-</div>
-
-<div class="grid">
-<div class="card">
-<h3>Como funciona?</h3>
-<p>1. Envias uma candidatura.</p>
-<p>2. Os administradores analisam o pedido.</p>
-<p>3. Se aprovado, aparece na área de ajuda.</p>
-<p>4. A equipa acompanha o apoio.</p>
-<div class="notice">
-  Não introduzas números de documentos, dados bancários,
-  moradas completas ou informações médicas sensíveis.
-</div>
-</div>
-
-<div class="card">
-<form id="needForm">
-<label>Nome ou identificação pública</label>
-<input id="needName" required>
-
-<label>Província</label>
-<select id="province">
-  <option>Luanda</option>
-  <option>Benguela</option>
-  <option>Huambo</option>
-  <option>Huíla</option>
-  <option>Bié</option>
-  <option>Malanje</option>
-  <option>Outra</option>
-</select>
-
-<label>Tipo de necessidade</label>
-<select id="category">
-  <option>Alimentação</option>
-  <option>Vestuário e calçado</option>
-  <option>Material escolar</option>
-  <option>Apoio habitacional</option>
-  <option>Saúde (descrição geral)</option>
-  <option>Outro apoio essencial</option>
-</select>
-
-<label>Contacto fictício</label>
-<input id="contact" placeholder="Não coloques dados reais">
-
-<label>Explica a tua dificuldade</label>
-<textarea id="message" required maxlength="700"></textarea>
-
-<div class="notice">
-  Formulário demonstrativo. Não submetas dados pessoais verdadeiros.
-</div>
-
-<button class="btn">ENVIAR CANDIDATURA</button>
-</form>
+<div id="touchHint">Computador: WASD / setas · E: interagir</div>
+<div id="message"></div>
+<div id="shop" class="hidden">
+<div class="shopbox">
+<h2>👕 Loja AURA</h2>
+<p>Personaliza o teu estilo.</p>
+<div id="shopItems"></div>
+<button onclick="closeShop()" style="width:100%;margin-top:12px">VOLTAR AO JOGO</button>
 </div>
 </div>
 </div>
-</section>
-
-<!-- ADMIN -->
-<section id="admin">
-<div class="container">
-<div class="heading">
-  <p class="gold">GESTÃO E TRANSPARÊNCIA</p>
-  <h2>Painel administrativo</h2>
-  <p class="muted">Analisa os pedidos antes de os publicar.</p>
 </div>
 
-<div class="notice">
-  Painel aberto apenas para demonstração.
-  A versão oficial terá acesso administrativo protegido.
-</div>
-
-<div class="panel">
-<h3 class="gold">Candidaturas recebidas</h3>
-<div id="adminList"></div>
-</div>
-</div>
-</section>
-
-</main>
-
-<footer>
-<strong class="gold">AURA SOLIDARY</strong>
-<p>Jogar. Partilhar. Transformar.</p>
-<p>Protótipo sem pagamentos reais.</p>
-</footer>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const KEY = "aura_solidary_demo";
+const $=id=>document.getElementById(id);
 
-const initialData = {
-  players: [
-    {name:"LuzDoBem",avatar:"🦸🏽",style:"Streetwear",xp:620,helps:8,money:12500},
-    {name:"Esperança",avatar:"🧑🏿‍🚀",style:"Desportivo",xp:440,helps:6,money:9000},
-    {name:"Unidos47",avatar:"🧑🏽‍🎤",style:"Explorador",xp:210,helps:3,money:4500}
-  ],
-  needs: [
-    {id:1,name:"Família Esperança",province:"Luanda",category:"Alimentação",message:"Necessidade temporária de apoio alimentar.",status:"approved"},
-    {id:2,name:"Jovem estudante",province:"Huambo",category:"Material escolar",message:"Precisa de material escolar.",status:"approved"},
-    {id:3,name:"Pedido de demonstração",province:"Benguela",category:"Vestuário e calçado",message:"Pedido de roupa e calçado.",status:"pending"}
-  ],
-  current:null,
-  next:4
+let player=JSON.parse(localStorage.getItem("auraPlayer")||"null");
+let scene,camera,renderer,avatar,clock;
+let npcs=[];
+let keys={};
+let mobile={};
+let xp=0,money=100,level=1,missionDone=false;
+let missionStage=0;
+let houseLevel=0;
+let outfit="#202c45";
+let skin="#8b573b";
+let running=false;
+let worldReady=false;
+
+function save(){
+if(!player)return;
+player.xp=xp;
+player.money=money;
+player.level=level;
+player.outfit=outfit;
+player.skin=skin;
+player.missionStage=missionStage;
+player.houseLevel=houseLevel;
+localStorage.setItem("auraPlayer",JSON.stringify(player));
+}
+
+function updateHUD(){
+level=1+Math.floor(xp/100);
+$("hudName").textContent=player.name;
+$("hudLevel").textContent=level;
+$("hudXP").textContent=xp;
+$("hudMoney").textContent=money;
+if(missionStage===0){
+$("mission").innerHTML="<strong>MISSÃO 1</strong><br>Encontra o representante comunitário.";
+}else if(missionStage===1){
+$("mission").innerHTML="<strong>MISSÃO 1</strong><br>Vai buscar o cabaz de alimentos.";
+}else if(missionStage===2){
+$("mission").innerHTML="<strong>MISSÃO CONCLUÍDA</strong><br>Obrigado por ajudares a comunidade!";
+}
+save();
+}
+
+$("registerForm").onsubmit=e=>{
+e.preventDefault();
+player={name:$("playerName").value.trim()};
+skin=$("skin").value;
+outfit=$("clothes").value;
+xp=0;money=100;missionStage=0;houseLevel=0;
+save();
+$("register").classList.add("hidden");
+startGame();
 };
 
-let db;
-
-try {
-  db = JSON.parse(localStorage.getItem(KEY)) || initialData;
-} catch(e) {
-  db = initialData;
+function resumeGame(){
+if(!player)return;
+xp=player.xp||0;
+money=player.money??100;
+outfit=player.outfit||"#202c45";
+skin=player.skin||"#8b573b";
+missionStage=player.missionStage||0;
+houseLevel=player.houseLevel||0;
+$("register").classList.add("hidden");
+startGame();
 }
 
-function save() {
-  localStorage.setItem(KEY, JSON.stringify(db));
+function startGame(){
+if(worldReady){
+$("game").classList.remove("hidden");
+running=true;
+return;
+}
+if(!window.THREE){
+alert("Não foi possível carregar o motor 3D. Verifica a ligação à internet e atualiza a página.");
+return;
+}
+$("game").classList.remove("hidden");
+running=true;
+scene=new THREE.Scene();
+scene.background=new THREE.Color(0x91b8c3);
+scene.fog=new THREE.Fog(0x91b8c3,35,110);
+camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,200);
+renderer=new THREE.WebGLRenderer({canvas:$("world"),antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+clock=new THREE.Clock();
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x52644d,1.8));
+const sun=new THREE.DirectionalLight(0xffffff,2);
+sun.position.set(-20,35,15);
+sun.castShadow=true;
+scene.add(sun);
+
+createCity();
+createAvatar();
+createNPCs();
+updateHUD();
+worldReady=true;
+animate();
 }
 
-function player() {
-  return db.players.find(p => p.name === db.current);
+function box(w,h,d,color,x,y,z){
+const mesh=new THREE.Mesh(
+new THREE.BoxGeometry(w,h,d),
+new THREE.MeshStandardMaterial({color})
+);
+mesh.position.set(x,y,z);
+mesh.castShadow=true;
+mesh.receiveShadow=true;
+scene.add(mesh);
+return mesh;
 }
 
-function level(xp) {
-  return Math.floor(xp / 100) + 1;
+function createCity(){
+const ground=new THREE.Mesh(
+new THREE.PlaneGeometry(180,180),
+new THREE.MeshStandardMaterial({color:0x65815b})
+);
+ground.rotation.x=-Math.PI/2;
+ground.receiveShadow=true;
+scene.add(ground);
+
+// Ruas
+box(12,.12,150,0x333638,0,.04,0);
+box(150,.12,12,0x333638,0,.05,0);
+
+// Marcas da estrada
+for(let z=-65;z<70;z+=12)box(.25,.04,5,0xf4e9d1,0,.13,z);
+for(let x=-65;x<70;x+=12)box(5,.04,.25,0xf4e9d1,x,.13,0);
+
+// Passeios
+box(17,.25,150,0xaaa79b,0,.12,0);
+box(150,.25,17,0xaaa79b,0,.12,0);
+
+// Casas e edifícios
+const colors=[0xd5b78a,0xb8c5ad,0xc98e6d,0xe0d4b7,0x9faeaa,0xd6bd8e];
+for(let x=-48;x<=48;x+=16){
+for(let z=-48;z<=48;z+=16){
+if(Math.abs(x)<12||Math.abs(z)<12)continue;
+let h=5+Math.random()*8;
+let color=colors[Math.floor(Math.random()*colors.length)];
+box(10,h,10,color,x,h/2,z);
+box(10.2,.35,10.2,0x51473e,x,h+.15,z);
+// Janelas
+for(let yy=2;yy<h-1;yy+=2.5){
+box(.12,1,1.3,0x477d94,x+5.06,yy,z-2);
+box(.12,1,1.3,0x477d94,x+5.06,yy,z+2);
+}
+box(.5,.8,1,0x49372c,x,h/2,z+5.08);
+}
 }
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[c]));
+// Árvores
+for(let i=0;i<35;i++){
+let x=(Math.random()-.5)*110;
+let z=(Math.random()-.5)*110;
+if(Math.abs(x)<10||Math.abs(z)<10)continue;
+box(.5,2,.5,0x72503a,x,1,z);
+const leaves=new THREE.Mesh(
+new THREE.SphereGeometry(1.8,7,6),
+new THREE.MeshStandardMaterial({color:0x39734a,flatShading:true})
+);
+leaves.position.set(x,3,z);
+leaves.castShadow=true;
+scene.add(leaves);
 }
 
-function render() {
-  renderPlayer();
-  renderRanking();
-  renderApproved();
-  renderAdmin();
+// Praça
+box(18,.18,18,0xc8bca1,-23,.12,-22);
+box(1,.4,1,0xd9b96b,-23,.4,-22);
 }
 
-function renderPlayer() {
-  const p = player();
+function createAvatar(){
+avatar=new THREE.Group();
+const bodyMat=new THREE.MeshStandardMaterial({color:outfit});
+const skinMat=new THREE.MeshStandardMaterial({color:skin});
+const pantsMat=new THREE.MeshStandardMaterial({color:0x263144});
 
-  document.getElementById("playerView").textContent =
-    p ? p.name : "Jogador visitante";
+const body=new THREE.Mesh(new THREE.BoxGeometry(.9,1.15,.48),bodyMat);
+body.position.y=1.55;
+body.castShadow=true;
+avatar.add(body);
 
-  document.getElementById("avatarView").textContent =
-    p ? p.avatar : "🦸🏿";
+const head=new THREE.Mesh(new THREE.SphereGeometry(.36,12,10),skinMat);
+head.position.y=2.45;
+head.castShadow=true;
+avatar.add(head);
 
-  document.getElementById("levelView").textContent =
-    "Nível " + (p ? level(p.xp) : 1);
+const hair=new THREE.Mesh(new THREE.SphereGeometry(.37,10,7),new THREE.MeshStandardMaterial({color:0x171512}));
+hair.scale.y=.45;
+hair.position.y=2.69;
+avatar.add(hair);
 
-  document.getElementById("xpView").textContent =
-    p ? p.xp : 0;
-
-  document.getElementById("helpView").textContent =
-    p ? p.helps : 0;
-
-  document.getElementById("moneyView").textContent =
-    p ? p.money.toLocaleString("pt-PT") : 0;
-
-  const xp = p ? p.xp : 0;
-
-  document.getElementById("bar").style.width =
-    (xp % 100) + "%";
-
-  document.getElementById("progressText").textContent =
-    (xp % 100) + " / 100 XP para o próximo nível";
-
-  if(p) {
-    document.getElementById("nickname").value = p.name;
-    document.getElementById("avatar").value = p.avatar;
-    document.getElementById("style").value = p.style;
-  }
+for(let side of [-1,1]){
+const arm=new THREE.Mesh(new THREE.BoxGeometry(.25,.95,.3),skinMat);
+arm.position.set(side*.62,1.58,0);
+avatar.add(arm);
+const leg=new THREE.Mesh(new THREE.BoxGeometry(.34,.9,.38),pantsMat);
+leg.position.set(side*.24,.53,0);
+avatar.add(leg);
+}
+avatar.position.set(0,0,4);
+scene.add(avatar);
 }
 
-function renderRanking() {
-  const sorted = [...db.players].sort(
-    (a,b) => b.money - a.money
-  );
-
-  const leader = sorted[0];
-
-  document.getElementById("leader").textContent =
-    leader ? leader.name : "A definir";
-
-  document.getElementById("leaderValue").textContent =
-    (leader ? leader.money : 0).toLocaleString("pt-PT") + " Kz demo";
-
-  document.getElementById("ranking").innerHTML =
-    sorted.map((p,i) => `
-      <div class="rank">
-        <strong>#${i+1}</strong>
-        <div class="avatar">${p.avatar}</div>
-        <div class="rank-info">
-          <strong>${i===0 ? "👑 " : ""}${escapeHTML(p.name)}</strong>
-          <small>Nível ${level(p.xp)} · ${p.helps} ajudas</small>
-        </div>
-        <strong>${p.money.toLocaleString("pt-PT")} Kz</strong>
-      </div>
-    `).join("");
+function makeNPC(x,z,color,name,type){
+const group=new THREE.Group();
+const body=new THREE.Mesh(new THREE.BoxGeometry(.75,1.1,.45),new THREE.MeshStandardMaterial({color}));
+body.position.y=1.5;
+group.add(body);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.32,10,8),new THREE.MeshStandardMaterial({color:0x9c674b}));
+head.position.y=2.3;
+group.add(head);
+group.position.set(x,0,z);
+scene.add(group);
+npcs.push({group,name,type});
 }
 
-function renderApproved() {
-  const approved = db.needs.filter(
-    n => n.status === "approved"
-  );
-
-  document.getElementById("approved").innerHTML =
-    approved.map(n => `
-      <article class="card">
-        <p class="gold">APROVADO · DEMO</p>
-        <h3>${escapeHTML(n.name)}</h3>
-        <p>${escapeHTML(n.province)} · ${escapeHTML(n.category)}</p>
-        <p>${escapeHTML(n.message)}</p>
-        <button class="btn" onclick="selectTarget(${n.id})">
-          QUERO AJUDAR
-        </button>
-      </article>
-    `).join("");
-
-  document.getElementById("target").innerHTML =
-    approved.map(n => `
-      <option value="${n.id}">
-        ${escapeHTML(n.name)} — ${escapeHTML(n.category)}
-      </option>
-    `).join("");
+function createNPCs(){
+makeNPC(5,0,0x2d7750,"Representante comunitário","mission");
+makeNPC(-22,-20,0xa66b36,"Comerciante","shop");
+makeNPC(16,18,0x5b547f,"Vizinho","neighbor");
+makeNPC(-30,15,0x9a2934,"Voluntário","volunteer");
 }
 
-function selectTarget(id) {
-  document.getElementById("target").value = id;
-  document.getElementById("helpForm").scrollIntoView({
-    behavior:"smooth"
-  });
+function animate(){
+if(!running)return;
+requestAnimationFrame(animate);
+const delta=Math.min(clock.getDelta(),.05);
+movePlayer(delta);
+camera.position.lerp(new THREE.Vector3(
+avatar.position.x,
+avatar.position.y+6,
+avatar.position.z+10
+),.09);
+camera.lookAt(avatar.position.x,1.4,avatar.position.z);
+renderer.render(scene,camera);
 }
 
-document.getElementById("playerForm").onsubmit = function(e) {
-  e.preventDefault();
+function movePlayer(dt){
+let dx=0,dz=0;
+if(keys.w||keys.ArrowUp||mobile.forward)dz-=1;
+if(keys.s||keys.ArrowDown||mobile.back)dz+=1;
+if(keys.a||keys.ArrowLeft||mobile.left)dx-=1;
+if(keys.d||keys.ArrowRight||mobile.right)dx+=1;
+if(dx||dz){
+const length=Math.hypot(dx,dz);
+dx/=length;dz/=length;
+avatar.position.x+=dx*7*dt;
+avatar.position.z+=dz*7*dt;
+avatar.rotation.y=Math.atan2(dx,dz);
+}
+avatar.position.x=THREE.MathUtils.clamp(avatar.position.x,-75,75);
+avatar.position.z=THREE.MathUtils.clamp(avatar.position.z,-75,75);
+}
 
-  const name = document.getElementById("nickname").value.trim();
-  let p = db.players.find(
-    x => x.name.toLowerCase() === name.toLowerCase()
-  );
+window.addEventListener("keydown",e=>{
+keys[e.key]=true;
+if(e.key.toLowerCase()==="e")interact();
+});
+window.addEventListener("keyup",e=>keys[e.key]=false);
 
-  if(!p) {
-    p = {
-      name,
-      avatar:"",
-      style:"",
-      xp:0,
-      helps:0,
-      money:0
-    };
-    db.players.push(p);
-  }
+document.querySelectorAll("[data-move]").forEach(button=>{
+const dir=button.dataset.move;
+button.addEventListener("pointerdown",e=>{e.preventDefault();mobile[dir]=true;});
+button.addEventListener("pointerup",()=>mobile[dir]=false);
+button.addEventListener("pointerleave",()=>mobile[dir]=false);
+button.addEventListener("pointercancel",()=>mobile[dir]=false);
+});
 
-  p.avatar = document.getElementById("avatar").value;
-  p.style = document.getElementById("style").value;
+function nearestNPC(){
+let found=null,best=5;
+for(const npc of npcs){
+const d=avatar.position.distanceTo(npc.group.position);
+if(d<best){best=d;found=npc;}
+}
+return found;
+}
 
-  db.current = name;
-  save();
-  render();
+function say(text){
+const m=$("message");
+m.textContent=text;
+m.style.display="block";
+clearTimeout(window.msgTimer);
+window.msgTimer=setTimeout(()=>m.style.display="none",3500);
+}
 
-  alert("Jogador criado! A tua jornada começou.");
+function interact(){
+if(!running)return;
+const npc=nearestNPC();
+if(!npc){
+say("Não há ninguém suficientemente perto. Explora a cidade!");
+return;
+}
+if(npc.type==="mission"){
+if(missionStage===0){
+say("Representante: Olá! Precisamos de alimentos para uma família. Vai buscar o cabaz ao ponto comunitário.");
+missionStage=1;
+xp+=10;
+updateHUD();
+}else if(missionStage===1){
+say("Missão concluída! Imagina que entregaste o cabaz à família. Recebeste 50 XP e 25 moedas virtuais.");
+missionStage=2;
+xp+=50;
+money+=25;
+updateHUD();
+}else{
+say("Obrigado por continuares a apoiar a comunidade!");
+}
+}else if(npc.type==="shop"){
+openShop();
+}else{
+say("Vizinho: A cidade fica melhor quando todos ajudam!");
+xp+=5;
+updateHUD();
+}
+}
+
+function jump(){
+if(!avatar)return;
+avatar.position.y=.6;
+setTimeout(()=>{if(avatar)avatar.position.y=0;},250);
+}
+
+function openShop(){
+$("shop").classList.remove("hidden");
+const items=[
+{name:"Camisola preta",color:"#151515",price:20},
+{name:"Camisola branca",color:"#e5e5e5",price:20},
+{name:"Camisola vermelha",color:"#9a2934",price:30},
+{name:"Camisola verde",color:"#276344",price:30},
+{name:"Estilo dourado",color:"#d9b96b",price:50}
+];
+$("shopItems").innerHTML=items.map((it,i)=>
+'<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff30;padding:10px 0"><span>'+it.name+' · '+it.price+' AURA</span><button onclick="buyClothes('+i+')">Comprar</button></div>'
+).join("");
+window.shopItems=items;
+}
+
+function buyClothes(i){
+const item=window.shopItems[i];
+if(money<item.price){say("Não tens moedas virtuais suficientes.");return;}
+money-=item.price;
+outfit=item.color;
+const body=avatar.children[0];
+body.material.color.set(item.color);
+updateHUD();
+say("Novo estilo adquirido!");
+}
+
+function closeShop(){$("shop").classList.add("hidden");}
+
+function showHouse(){
+say(houseLevel===0?
+"A tua casa ainda está por desbloquear. Continua a completar missões!":
+"Bem-vindo à tua casa virtual. Nível da propriedade: "+houseLevel);
+}
+
+function showStats(){
+say("Jogador: "+player.name+" · Nível "+level+" · "+xp+" XP · "+money+" moedas AURA.");
+}
+
+function leaveGame(){
+running=false;
+save();
+$("game").classList.add("hidden");
+$("register").classList.remove("hidden");
+$("playerName").value=player.name;
+}
+
+window.addEventListener("resize",()=>{
+if(!renderer||!camera)return;
+camera.aspect=innerWidth/innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(innerWidth,innerHeight);
+});
+
+if(player){
+$("playerName").value=player.name;
+$("register").querySelector("h2").textContent="Bem-vindo de volta!";
+const btn=$("registerForm").querySelector("button");
+btn.textContent="CONTINUAR A JOGAR";
+}
+if(player){
+$("registerForm").onsubmit=e=>{
+e.preventDefault();
+player.name=$("playerName").value.trim();
+save();
+$("register").classList.add("hidden");
+startGame();
 };
-
-function logout() {
-  db.current = null;
-  save();
-  render();
-  alert("Sessão demonstrativa terminada.");
 }
-
-document.getElementById("helpForm").onsubmit = function(e) {
-  e.preventDefault();
-
-  const p = player();
-
-  if(!p) {
-    alert("Cria primeiro o teu jogador.");
-    location.hash = "#jogador";
-    return;
-  }
-
-  const target = db.needs.find(
-    n => n.id === Number(document.getElementById("target").value)
-      && n.status === "approved"
-  );
-
-  if(!target) {
-    alert("Escolhe uma candidatura aprovada.");
-    return;
-  }
-
-  const type = document.getElementById("helpType").value;
-
-  const amount = type.startsWith("Contribuição")
-    ? Math.max(0, Number(document.getElementById("amount").value) || 0)
-    : 0;
-
-  p.xp += 50;
-  p.helps += 1;
-  p.money += amount;
-
-  save();
-  render();
-
-  alert("Ajuda demonstrativa registada! +50 XP. Nenhum pagamento foi realizado.");
-};
-
-document.getElementById("needForm").onsubmit = function(e) {
-  e.preventDefault();
-
-  db.needs.push({
-    id:db.next++,
-    name:document.getElementById("needName").value,
-    province:document.getElementById("province").value,
-    category:document.getElementById("category").value,
-    message:document.getElementById("message").value,
-    status:"pending"
-  });
-
-  save();
-  render();
-  this.reset();
-
-  alert("Candidatura enviada para análise demonstrativa.");
-  location.hash = "#admin";
-};
-
-function renderAdmin() {
-  document.getElementById("adminList").innerHTML =
-    db.needs.map(n => `
-      <div class="candidate">
-        <strong>${escapeHTML(n.name)} — ${escapeHTML(n.province)}</strong>
-        <p>${escapeHTML(n.category)}</p>
-        <p>${escapeHTML(n.message)}</p>
-        <p class="gold">Estado: ${n.status}</p>
-        ${
-          n.status === "pending"
-          ? `
-            <button class="btn" onclick="review(${n.id},'approved')">
-              APROVAR
-            </button>
-            <button class="btn" onclick="review(${n.id},'rejected')">
-              REJEITAR
-            </button>
-          `
-          : ""
-        }
-      </div>
-    `).join("");
-}
-
-function review(id,status) {
-  const n = db.needs.find(x => x.id === id);
-
-  if(n) {
-    n.status = status;
-    save();
-    render();
-    alert("Estado da candidatura atualizado.");
-  }
-}
-
-render();
 </script>
 </body>
 </html>
-
 
