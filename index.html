@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102c25">
+  <title>AURA SOLIDARY | Jogar. Partilhar. Transformar.</title>
+  <style>
+    :root {
+      --green: #102c25;
+      --green2: #1d4437;
+      --gold: #d9b96b;
+      --cream: #f4e9d1;
+      --white: #fff;
+      --muted: #b8c6bd;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--green);
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 1px solid #ffffff20;
+      position: sticky;
+      top: 0;
+      background: #102c25f5;
+      z-index: 10;
+    }
+
+    .logo {
+      color: var(--gold);
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    nav { display: flex; gap: 22px; flex-wrap: wrap; }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    .hero {
+      padding: 95px 8%;
+      text-align: center;
+      background: radial-gradient(ellipse at top, #285442, var(--green) 70%);
+    }
+
+    .tag {
+      color: var(--gold);
+      font-weight: bold;
+      letter-spacing: 3px;
+      font-size: 12px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 7vw, 68px);
+      line-height: 1.1;
+      margin: 22px 0;
+    }
+
+    h1 span { color: var(--gold); }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 25px;
+      border-radius: 7px;
+      background: var(--gold);
+      color: var(--green);
+      border: none;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+
+    section { padding: 75px 8%; }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+
+    .section-title h2 {
+      font-size: 34px;
+      color: var(--cream);
+    }
+
+    .section-title p { color: var(--muted); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--green2);
+      border: 1px solid #ffffff18;
+      border-radius: 13px;
+      padding: 25px;
+    }
+
+    .card .emoji { font-size: 36px; }
+
+    .card h3 {
+      color: var(--gold);
+      margin: 12px 0;
+    }
+
+    .card p { color: var(--muted); }
+
+    .impact {
+      background: var(--cream);
+      color: var(--green);
+    }
+
+    .impact .section-title h2 { color: var(--green); }
+    .impact .section-title p { color: #53665d; }
+
+    .impact .card {
+      background: white;
+      border: 1px solid #e3ddcf;
+      text-align: center;
+    }
+
+    .number {
+      font-size: 35px;
+      font-weight: 900;
+      color: #99752f;
+    }
+
+    .game {
+      max-width: 700px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .question {
+      background: var(--green2);
+      border-radius: 13px;
+      padding: 30px;
+    }
+
+    .answers {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .answers button {
+      padding: 14px;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: white;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .answers button:hover {
+      background: var(--gold);
+      color: var(--green);
+    }
+
+    #feedback {
+      margin-top: 20px;
+      color: var(--gold);
+      font-weight: bold;
+    }
+
+    .notice {
+      font-size: 12px;
+      color: #64766c;
+      margin-top: 15px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 35px 8%;
+      border-top: 1px solid #ffffff20;
+      color: var(--muted);
+    }
+
+    footer strong { color: var(--gold); }
+
+    @media(max-width: 650px) {
+      header { flex-direction: column; }
+      nav { justify-content: center; gap: 14px; }
+      section { padding: 55px 6%; }
+      .hero { padding: 75px 6%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">AURA SOLIDARY</div>
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#missões">Missões</a>
+    <a href="#jogos">Jogar</a>
+    <a href="#impacto">Impacto</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="tag">UM MOVIMENTO DE SOLIDARIEDADE</div>
+    <h1>O mundo muda quando <span>nos unimos.</span></h1>
+    <p>
+      Uma plataforma onde jogos, desafios e missões
+      transformam pequenos gestos em grandes ações
+      de solidariedade.
+    </p>
+    <a class="btn" href="#jogos">Começar a jogar</a>
+    <a class="btn secondary" href="#missões">Conhecer as missões</a>
+  </section>
+
+  <section id="missões">
+    <div class="section-title">
+      <h2>Missões solidárias</h2>
+      <p>Juntos podemos fazer a diferença na vida de alguém.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="emoji">🍲</div>
+        <h3>Mesa com Esperança</h3>
+        <p>Uma missão dedicada a mobilizar alimentos para famílias em situação de necessidade.</p>
+      </article>
+
+      <article class="card">
+        <div class="emoji">👕</div>
+        <h3>Vestir com Amor</h3>
+        <p>Mobilizar roupas e calçado para pessoas que precisam de apoio.</p>
+      </article>
+
+      <article class="card">
+        <div class="emoji">🤝</div>
+        <h3>Unidos pelo Próximo</h3>
+        <p>Desafios coletivos para incentivar a união, a compaixão e o serviço.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="jogos">
+    <div class="section-title">
+      <h2>Desafio da Sabedoria</h2>
+      <p>Aprender, refletir e crescer através dos desafios.</p>
+    </div>
+
+    <div class="game">
+      <div class="question">
+        <h3 id="question">Qual destas atitudes demonstra solidariedade?</h3>
+        <div class="answers" id="answers">
+          <button onclick="answer(0)">Ignorar quem precisa</button>
+          <button onclick="answer(1)">Ajudar sem esperar recompensa</button>
+          <button onclick="answer(2)">Pensar apenas em si mesmo</button>
+        </div>
+        <p id="feedback"></p>
+        <button class="btn" id="next" onclick="nextQuestion()" hidden>
+          Próxima pergunta
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="impact" id="impacto">
+    <div class="section-title">
+      <h2>O impacto que queremos construir</h2>
+      <p>Estes números são ilustrativos e não representam resultados reais.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="number">100</div>
+        <h3>Famílias</h3>
+        <p>Meta ilustrativa de famílias a apoiar.</p>
+      </div>
+
+      <div class="card">
+        <div class="number">3</div>
+        <h3>Missões</h3>
+        <p>Exemplos de campanhas solidárias.</p>
+      </div>
+
+      <div class="card">
+        <div class="number">1</div>
+        <h3>Propósito</h3>
+        <p>Unir pessoas para transformar vidas.</p>
+      </div>
+    </div>
+    <p class="notice" style="text-align:center">
+      Demonstração: sem recolha de dinheiro ou doações reais.
+    </p>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>O propósito é maior do que o jogo</h2>
+      <p>
+        Acreditamos no amor ao próximo, na generosidade,
+        na esperança e na força da união.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>AURA SOLIDARY</strong>
+  <p>Jogar. Partilhar. Transformar.</p>
+  <p>Um movimento pela solidariedade em Angola.</p>
+  <p class="notice">
+    Protótipo demonstrativo. As missões e os resultados apresentados são ilustrativos.
+  </p>
+</footer>
+
+<script>
+  const questions = [
+    {
+      text: "Qual destas atitudes demonstra solidariedade?",
+      options: [
+        "Ignorar quem precisa",
+        "Ajudar sem esperar recompensa",
+        "Pensar apenas em si mesmo"
+      ],
+      correct: 1
+    },
+    {
+      text: "O que podemos partilhar com quem precisa?",
+      options: [
+        "Alimentos e roupas",
+        "Indiferença",
+        "Preconceito"
+      ],
+      correct: 0
+    },
+    {
+      text: "Qual é a força de uma comunidade unida?",
+      options: [
+        "Competir para excluir",
+        "Ajudar apenas os conhecidos",
+        "Trabalhar em conjunto para fazer o bem"
+      ],
+      correct: 2
+    }
+  ];
+
+  let current = 0;
+  let score = 0;
+  let answered = false;
+
+  function showQuestion() {
+    const q = questions[current];
+    document.getElementById("question").textContent = q.text;
+    document.getElementById("feedback").textContent = "";
+    document.getElementById("next").hidden = true;
+    document.getElementById("answers").innerHTML = "";
+
+    q.options.forEach((option, index) => {
+      const button = document.createElement("button");
+      button.textContent = option;
+      button.onclick = () => answer(index);
+      document.getElementById("answers").appendChild(button);
+    });
+
+    answered = false;
+  }
+
+  function answer(index) {
+    if (answered) return;
+    answered = true;
+
+    if (index === questions[current].correct) {
+      score++;
+      document.getElementById("feedback").textContent =
+        "Muito bem! Resposta correta. ❤️";
+    } else {
+      document.getElementById("feedback").textContent =
+        "Não foi desta vez. Continua a aprender! 💚";
+    }
+
+    document.querySelectorAll(".answers button").forEach(button => {
+      button.disabled = true;
+      button.style.opacity = "0.65";
+    });
+
+    document.getElementById("next").hidden = false;
+    document.getElementById("next").textContent =
+      current === questions.length - 1 ? "Ver resultado" : "Próxima pergunta";
+  }
+
+  function nextQuestion() {
+    if (current < questions.length - 1) {
+      current++;
+      showQuestion();
+    } else {
+      document.getElementById("question").textContent =
+        "Desafio concluído! Acertaste " + score + " de " + questions.length + " perguntas.";
+      document.getElementById("answers").innerHTML = "";
+      document.getElementById("feedback").textContent =
+        "Obrigado por participares na AURA SOLIDARY! ❤️";
+      document.getElementById("next").hidden = false;
+      document.getElementById("next").textContent = "Jogar novamente";
+      document.getElementById("next").onclick = () => {
+        current = 0;
+        score = 0;
+        document.getElementById("next").onclick = nextQuestion;
+        showQuestion();
+      };
+    }
+  }
+</script>
+
+</body>
+</html>
+
