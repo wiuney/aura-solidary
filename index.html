@@ -2,447 +2,781 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#102c25">
-  <title>AURA SOLIDARY | Jogar. Partilhar. Transformar.</title>
-  <style>
-    :root {
-      --green: #102c25;
-      --green2: #1d4437;
-      --gold: #d9b96b;
-      --cream: #f4e9d1;
-      --white: #fff;
-      --muted: #b8c6bd;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: var(--green);
-      color: var(--white);
-      line-height: 1.6;
-    }
-
-    header {
-      padding: 18px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      border-bottom: 1px solid #ffffff20;
-      position: sticky;
-      top: 0;
-      background: #102c25f5;
-      z-index: 10;
-    }
-
-    .logo {
-      color: var(--gold);
-      font-size: 23px;
-      font-weight: 900;
-      letter-spacing: 2px;
-    }
-
-    nav { display: flex; gap: 22px; flex-wrap: wrap; }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 14px;
-    }
-
-    nav a:hover { color: var(--gold); }
-
-    .hero {
-      padding: 95px 8%;
-      text-align: center;
-      background: radial-gradient(ellipse at top, #285442, var(--green) 70%);
-    }
-
-    .tag {
-      color: var(--gold);
-      font-weight: bold;
-      letter-spacing: 3px;
-      font-size: 12px;
-    }
-
-    h1 {
-      font-size: clamp(38px, 7vw, 68px);
-      line-height: 1.1;
-      margin: 22px 0;
-    }
-
-    h1 span { color: var(--gold); }
-
-    .hero p {
-      max-width: 650px;
-      margin: 0 auto 30px;
-      color: var(--muted);
-      font-size: 17px;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 13px 25px;
-      border-radius: 7px;
-      background: var(--gold);
-      color: var(--green);
-      border: none;
-      font-weight: bold;
-      text-decoration: none;
-      cursor: pointer;
-      margin: 5px;
-    }
-
-    .btn.secondary {
-      background: transparent;
-      color: var(--gold);
-      border: 1px solid var(--gold);
-    }
-
-    section { padding: 75px 8%; }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 38px;
-    }
-
-    .section-title h2 {
-      font-size: 34px;
-      color: var(--cream);
-    }
-
-    .section-title p { color: var(--muted); }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 22px;
-    }
-
-    .card {
-      background: var(--green2);
-      border: 1px solid #ffffff18;
-      border-radius: 13px;
-      padding: 25px;
-    }
-
-    .card .emoji { font-size: 36px; }
-
-    .card h3 {
-      color: var(--gold);
-      margin: 12px 0;
-    }
-
-    .card p { color: var(--muted); }
-
-    .impact {
-      background: var(--cream);
-      color: var(--green);
-    }
-
-    .impact .section-title h2 { color: var(--green); }
-    .impact .section-title p { color: #53665d; }
-
-    .impact .card {
-      background: white;
-      border: 1px solid #e3ddcf;
-      text-align: center;
-    }
-
-    .number {
-      font-size: 35px;
-      font-weight: 900;
-      color: #99752f;
-    }
-
-    .game {
-      max-width: 700px;
-      margin: auto;
-      text-align: center;
-    }
-
-    .question {
-      background: var(--green2);
-      border-radius: 13px;
-      padding: 30px;
-    }
-
-    .answers {
-      display: grid;
-      gap: 12px;
-      margin-top: 22px;
-    }
-
-    .answers button {
-      padding: 14px;
-      background: transparent;
-      border: 1px solid var(--gold);
-      color: white;
-      border-radius: 7px;
-      cursor: pointer;
-      font-size: 15px;
-    }
-
-    .answers button:hover {
-      background: var(--gold);
-      color: var(--green);
-    }
-
-    #feedback {
-      margin-top: 20px;
-      color: var(--gold);
-      font-weight: bold;
-    }
-
-    .notice {
-      font-size: 12px;
-      color: #64766c;
-      margin-top: 15px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 35px 8%;
-      border-top: 1px solid #ffffff20;
-      color: var(--muted);
-    }
-
-    footer strong { color: var(--gold); }
-
-    @media(max-width: 650px) {
-      header { flex-direction: column; }
-      nav { justify-content: center; gap: 14px; }
-      section { padding: 55px 6%; }
-      .hero { padding: 75px 6%; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AURA SOLIDARY</title>
+<style>
+:root {
+  --green:#102c25;
+  --green2:#1b4034;
+  --gold:#dfc078;
+  --cream:#f5ecd9;
+  --muted:#b8c8be;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--green);
+  color:white;
+  font-family:Arial,sans-serif;
+  line-height:1.6;
+}
+header {
+  background:#102c25;
+  padding:18px 5%;
+  border-bottom:1px solid #ffffff22;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.logo {
+  color:var(--gold);
+  font-weight:900;
+  font-size:22px;
+  letter-spacing:2px;
+}
+nav a {
+  color:white;
+  text-decoration:none;
+  margin:5px;
+  font-size:13px;
+}
+nav a:hover {color:var(--gold)}
+.container {
+  width:92%;
+  max-width:1100px;
+  margin:auto;
+}
+section {padding:55px 0}
+.hero {
+  text-align:center;
+  padding:85px 5%;
+  background:radial-gradient(ellipse at top,#315e49,var(--green));
+}
+h1 {
+  font-size:clamp(38px,6vw,65px);
+  line-height:1.1;
+}
+h1 span,.gold {color:var(--gold)}
+.muted {color:var(--muted)}
+.btn {
+  display:inline-block;
+  padding:12px 18px;
+  border:0;
+  border-radius:8px;
+  background:var(--gold);
+  color:var(--green);
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px;
+}
+.btn:hover {opacity:.85}
+.panel,.card {
+  background:var(--green2);
+  border:1px solid #ffffff20;
+  border-radius:15px;
+  padding:22px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+}
+.heading {
+  text-align:center;
+  margin-bottom:30px;
+}
+.avatar {
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  margin:15px auto;
+  background:linear-gradient(145deg,#e2c37c,#94713b);
+  font-size:55px;
+}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin:15px 0;
+}
+.stat {
+  background:#ffffff12;
+  padding:12px;
+  text-align:center;
+  border-radius:8px;
+}
+.stat strong {
+  display:block;
+  color:var(--gold);
+  font-size:23px;
+}
+.progress {
+  height:10px;
+  background:#ffffff25;
+  border-radius:20px;
+  overflow:hidden;
+}
+.progress span {
+  display:block;
+  height:100%;
+  background:var(--gold);
+}
+input,select,textarea {
+  width:100%;
+  padding:12px;
+  margin:6px 0 13px;
+  border:1px solid #ffffff40;
+  border-radius:8px;
+  background:#0c261e;
+  color:white;
+  font:inherit;
+}
+label {
+  display:block;
+  font-weight:bold;
+  font-size:13px;
+}
+.notice {
+  padding:12px;
+  border:1px solid #dfc07855;
+  border-radius:8px;
+  color:#e7d39f;
+  font-size:12px;
+  margin:12px 0;
+}
+.light {
+  background:var(--cream);
+  color:var(--green);
+}
+.light .card {
+  background:white;
+  color:var(--green);
+}
+.light .muted {color:#53665c}
+.rank {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  border-bottom:1px solid #ffffff25;
+}
+.rank .avatar {
+  width:45px;
+  height:45px;
+  font-size:25px;
+  margin:0;
+}
+.rank-info {flex:1}
+.rank-info small {
+  display:block;
+  color:var(--muted);
+}
+.candidate {
+  border-bottom:1px solid #ffffff25;
+  padding:15px 0;
+}
+footer {
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+  border-top:1px solid #ffffff25;
+}
+@media(max-width:700px) {
+  nav {justify-content:center}
+  nav a {font-size:12px}
+}
+</style>
 </head>
 <body>
 
 <header>
+<nav class="container">
   <div class="logo">AURA SOLIDARY</div>
-  <nav>
-    <a href="#inicio">Início</a>
-    <a href="#missões">Missões</a>
-    <a href="#jogos">Jogar</a>
-    <a href="#impacto">Impacto</a>
-  </nav>
+  <div>
+    <a href="#jogador">JOGADOR</a>
+    <a href="#flex">AURA FLEX</a>
+    <a href="#ajudar">AJUDAR</a>
+    <a href="#pedido">PRECISO DE AJUDA</a>
+    <a href="#admin">ADMIN</a>
+  </div>
+</nav>
 </header>
 
 <main>
-  <section class="hero" id="inicio">
-    <div class="tag">UM MOVIMENTO DE SOLIDARIEDADE</div>
-    <h1>O mundo muda quando <span>nos unimos.</span></h1>
-    <p>
-      Uma plataforma onde jogos, desafios e missões
-      transformam pequenos gestos em grandes ações
-      de solidariedade.
-    </p>
-    <a class="btn" href="#jogos">Começar a jogar</a>
-    <a class="btn secondary" href="#missões">Conhecer as missões</a>
-  </section>
 
-  <section id="missões">
-    <div class="section-title">
-      <h2>Missões solidárias</h2>
-      <p>Juntos podemos fazer a diferença na vida de alguém.</p>
+<section class="hero">
+<div class="container">
+  <p class="gold">UM MOVIMENTO DE SOLIDARIEDADE</p>
+  <h1>Joga com propósito.<br>
+  <span>Transforma vidas.</span></h1>
+  <p class="muted">
+    Cria o teu jogador, cumpre missões solidárias,
+    sobe de nível e ajuda pessoas que precisam.
+  </p>
+  <a class="btn" href="#jogador">CRIAR JOGADOR</a>
+  <a class="btn" href="#flex">AURA FLEX COMMUNITY</a>
+</div>
+</section>
+
+<!-- JOGADOR -->
+<section id="jogador">
+<div class="container">
+<div class="heading">
+  <p class="gold">A TUA IDENTIDADE</p>
+  <h2>Cria o teu jogador</h2>
+  <p class="muted">Personaliza o teu boneco e começa a tua jornada.</p>
+</div>
+
+<div class="grid">
+<div class="panel" style="text-align:center">
+  <div class="avatar" id="avatarView">🦸🏿</div>
+  <h2 id="playerView">Jogador visitante</h2>
+  <p class="gold" id="levelView">Nível 1</p>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="xpView">0</strong>XP
     </div>
-
-    <div class="cards">
-      <article class="card">
-        <div class="emoji">🍲</div>
-        <h3>Mesa com Esperança</h3>
-        <p>Uma missão dedicada a mobilizar alimentos para famílias em situação de necessidade.</p>
-      </article>
-
-      <article class="card">
-        <div class="emoji">👕</div>
-        <h3>Vestir com Amor</h3>
-        <p>Mobilizar roupas e calçado para pessoas que precisam de apoio.</p>
-      </article>
-
-      <article class="card">
-        <div class="emoji">🤝</div>
-        <h3>Unidos pelo Próximo</h3>
-        <p>Desafios coletivos para incentivar a união, a compaixão e o serviço.</p>
-      </article>
+    <div class="stat">
+      <strong id="helpView">0</strong>Ajudas
     </div>
-  </section>
-
-  <section id="jogos">
-    <div class="section-title">
-      <h2>Desafio da Sabedoria</h2>
-      <p>Aprender, refletir e crescer através dos desafios.</p>
+    <div class="stat">
+      <strong id="moneyView">0</strong>Kz demo
     </div>
+  </div>
 
-    <div class="game">
-      <div class="question">
-        <h3 id="question">Qual destas atitudes demonstra solidariedade?</h3>
-        <div class="answers" id="answers">
-          <button onclick="answer(0)">Ignorar quem precisa</button>
-          <button onclick="answer(1)">Ajudar sem esperar recompensa</button>
-          <button onclick="answer(2)">Pensar apenas em si mesmo</button>
-        </div>
-        <p id="feedback"></p>
-        <button class="btn" id="next" onclick="nextQuestion()" hidden>
-          Próxima pergunta
-        </button>
-      </div>
-    </div>
-  </section>
+  <div class="progress">
+    <span id="bar" style="width:0%"></span>
+  </div>
+  <p class="muted" id="progressText">0 / 100 XP</p>
+</div>
 
-  <section class="impact" id="impacto">
-    <div class="section-title">
-      <h2>O impacto que queremos construir</h2>
-      <p>Estes números são ilustrativos e não representam resultados reais.</p>
-    </div>
+<div class="panel">
+<h3 class="gold">Personalizar jogador</h3>
 
-    <div class="cards">
-      <div class="card">
-        <div class="number">100</div>
-        <h3>Famílias</h3>
-        <p>Meta ilustrativa de famílias a apoiar.</p>
-      </div>
+<form id="playerForm">
+<label>Nome de jogador</label>
+<input id="nickname" required placeholder="Ex.: Esperança47">
 
-      <div class="card">
-        <div class="number">3</div>
-        <h3>Missões</h3>
-        <p>Exemplos de campanhas solidárias.</p>
-      </div>
+<label>Escolhe a aparência</label>
+<select id="avatar">
+  <option>🦸🏿</option>
+  <option>🦸🏽</option>
+  <option>🧑🏿‍🚀</option>
+  <option>🧑🏽‍🎤</option>
+  <option>🧑🏿‍🎨</option>
+  <option>🦸🏻</option>
+</select>
 
-      <div class="card">
-        <div class="number">1</div>
-        <h3>Propósito</h3>
-        <p>Unir pessoas para transformar vidas.</p>
-      </div>
-    </div>
-    <p class="notice" style="text-align:center">
-      Demonstração: sem recolha de dinheiro ou doações reais.
-    </p>
-  </section>
+<label>Estilo de roupa</label>
+<select id="style">
+  <option>Streetwear</option>
+  <option>Desportivo</option>
+  <option>Clássico</option>
+  <option>Explorador</option>
+</select>
 
-  <section>
-    <div class="section-title">
-      <h2>O propósito é maior do que o jogo</h2>
-      <p>
-        Acreditamos no amor ao próximo, na generosidade,
-        na esperança e na força da união.
-      </p>
-    </div>
-  </section>
+<label>Email demonstrativo</label>
+<input id="email" type="email" placeholder="email@exemplo.com">
+
+<label>Palavra-passe demonstrativa</label>
+<input id="password" type="password" placeholder="Não uses uma palavra-passe real">
+
+<div class="notice">
+  Conta simulada. Não introduzas palavras-passe verdadeiras.
+  A versão oficial terá autenticação segura.
+</div>
+
+<button class="btn">GUARDAR JOGADOR</button>
+<button type="button" class="btn" onclick="logout()">SAIR</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<!-- AURA FLEX -->
+<section class="light" id="flex">
+<div class="container">
+<div class="heading">
+  <p class="gold">COMPETIÇÃO COM PROPÓSITO</p>
+  <h2>AURA FLEX COMMUNITY</h2>
+  <p class="muted">
+    Quem mobiliza mais ajuda confirmada conquista o topo.
+  </p>
+</div>
+
+<div class="grid">
+<div class="card">
+  <h3>👑 Líder atual</h3>
+  <h2 id="leader">A definir</h2>
+  <p id="leaderValue">0 Kz demo</p>
+</div>
+
+<div class="card">
+  <h3>⚔️ Batalhas solidárias</h3>
+  <p>
+    Os jogadores apoiam pessoas e missões aprovadas.
+    As contribuições verificadas contam para o ranking.
+  </p>
+</div>
+
+<div class="card">
+  <h3>🏆 Honra e impacto</h3>
+  <p>
+    O ranking reconhece a solidariedade.
+    Não existem vantagens por pagar para jogar.
+  </p>
+</div>
+</div>
+
+<div class="panel" style="margin-top:20px">
+<h3>Classificação da comunidade</h3>
+<div id="ranking"></div>
+</div>
+</div>
+</section>
+
+<!-- AJUDAR -->
+<section id="ajudar">
+<div class="container">
+<div class="heading">
+  <p class="gold">ESCOLHE A TUA MISSÃO</p>
+  <h2>Ajuda alguém</h2>
+  <p class="muted">
+    Consulta pessoas cujos pedidos foram aprovados.
+  </p>
+</div>
+
+<div class="notice">
+  Demonstração: não envies dinheiro nem dados bancários.
+  Nenhum pagamento é realizado.
+</div>
+
+<div class="grid" id="approved"></div>
+
+<div class="panel" style="margin-top:20px">
+<h3 class="gold">Registar ajuda demonstrativa</h3>
+
+<form id="helpForm">
+<label>Pessoa aprovada</label>
+<select id="target"></select>
+
+<label>Tipo de ajuda</label>
+<select id="helpType">
+  <option>Contribuição monetária simulada</option>
+  <option>Alimentos</option>
+  <option>Vestuário e calçado</option>
+  <option>Material escolar</option>
+  <option>Serviço / voluntariado</option>
+</select>
+
+<label>Forma de contribuição</label>
+<select id="method">
+  <option>Multicaixa Express</option>
+  <option>Transferência bancária</option>
+  <option>Entrega presencial</option>
+  <option>Voluntariado</option>
+</select>
+
+<label>Valor ilustrativo em Kz</label>
+<input id="amount" type="number" min="0" value="1000">
+
+<button class="btn">REGISTAR AJUDA DEMO (+50 XP)</button>
+</form>
+</div>
+</div>
+</section>
+
+<!-- PEDIDO DE AJUDA -->
+<section class="light" id="pedido">
+<div class="container">
+<div class="heading">
+  <p class="gold">PEDIR APOIO COM DIGNIDADE</p>
+  <h2>Precisas de ajuda?</h2>
+  <p class="muted">
+    Envia a tua candidatura para análise da equipa.
+  </p>
+</div>
+
+<div class="grid">
+<div class="card">
+<h3>Como funciona?</h3>
+<p>1. Envias uma candidatura.</p>
+<p>2. Os administradores analisam o pedido.</p>
+<p>3. Se aprovado, aparece na área de ajuda.</p>
+<p>4. A equipa acompanha o apoio.</p>
+<div class="notice">
+  Não introduzas números de documentos, dados bancários,
+  moradas completas ou informações médicas sensíveis.
+</div>
+</div>
+
+<div class="card">
+<form id="needForm">
+<label>Nome ou identificação pública</label>
+<input id="needName" required>
+
+<label>Província</label>
+<select id="province">
+  <option>Luanda</option>
+  <option>Benguela</option>
+  <option>Huambo</option>
+  <option>Huíla</option>
+  <option>Bié</option>
+  <option>Malanje</option>
+  <option>Outra</option>
+</select>
+
+<label>Tipo de necessidade</label>
+<select id="category">
+  <option>Alimentação</option>
+  <option>Vestuário e calçado</option>
+  <option>Material escolar</option>
+  <option>Apoio habitacional</option>
+  <option>Saúde (descrição geral)</option>
+  <option>Outro apoio essencial</option>
+</select>
+
+<label>Contacto fictício</label>
+<input id="contact" placeholder="Não coloques dados reais">
+
+<label>Explica a tua dificuldade</label>
+<textarea id="message" required maxlength="700"></textarea>
+
+<div class="notice">
+  Formulário demonstrativo. Não submetas dados pessoais verdadeiros.
+</div>
+
+<button class="btn">ENVIAR CANDIDATURA</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin">
+<div class="container">
+<div class="heading">
+  <p class="gold">GESTÃO E TRANSPARÊNCIA</p>
+  <h2>Painel administrativo</h2>
+  <p class="muted">Analisa os pedidos antes de os publicar.</p>
+</div>
+
+<div class="notice">
+  Painel aberto apenas para demonstração.
+  A versão oficial terá acesso administrativo protegido.
+</div>
+
+<div class="panel">
+<h3 class="gold">Candidaturas recebidas</h3>
+<div id="adminList"></div>
+</div>
+</div>
+</section>
+
 </main>
 
 <footer>
-  <strong>AURA SOLIDARY</strong>
-  <p>Jogar. Partilhar. Transformar.</p>
-  <p>Um movimento pela solidariedade em Angola.</p>
-  <p class="notice">
-    Protótipo demonstrativo. As missões e os resultados apresentados são ilustrativos.
-  </p>
+<strong class="gold">AURA SOLIDARY</strong>
+<p>Jogar. Partilhar. Transformar.</p>
+<p>Protótipo sem pagamentos reais.</p>
 </footer>
 
 <script>
-  const questions = [
-    {
-      text: "Qual destas atitudes demonstra solidariedade?",
-      options: [
-        "Ignorar quem precisa",
-        "Ajudar sem esperar recompensa",
-        "Pensar apenas em si mesmo"
-      ],
-      correct: 1
-    },
-    {
-      text: "O que podemos partilhar com quem precisa?",
-      options: [
-        "Alimentos e roupas",
-        "Indiferença",
-        "Preconceito"
-      ],
-      correct: 0
-    },
-    {
-      text: "Qual é a força de uma comunidade unida?",
-      options: [
-        "Competir para excluir",
-        "Ajudar apenas os conhecidos",
-        "Trabalhar em conjunto para fazer o bem"
-      ],
-      correct: 2
-    }
-  ];
+const KEY = "aura_solidary_demo";
 
-  let current = 0;
-  let score = 0;
-  let answered = false;
+const initialData = {
+  players: [
+    {name:"LuzDoBem",avatar:"🦸🏽",style:"Streetwear",xp:620,helps:8,money:12500},
+    {name:"Esperança",avatar:"🧑🏿‍🚀",style:"Desportivo",xp:440,helps:6,money:9000},
+    {name:"Unidos47",avatar:"🧑🏽‍🎤",style:"Explorador",xp:210,helps:3,money:4500}
+  ],
+  needs: [
+    {id:1,name:"Família Esperança",province:"Luanda",category:"Alimentação",message:"Necessidade temporária de apoio alimentar.",status:"approved"},
+    {id:2,name:"Jovem estudante",province:"Huambo",category:"Material escolar",message:"Precisa de material escolar.",status:"approved"},
+    {id:3,name:"Pedido de demonstração",province:"Benguela",category:"Vestuário e calçado",message:"Pedido de roupa e calçado.",status:"pending"}
+  ],
+  current:null,
+  next:4
+};
 
-  function showQuestion() {
-    const q = questions[current];
-    document.getElementById("question").textContent = q.text;
-    document.getElementById("feedback").textContent = "";
-    document.getElementById("next").hidden = true;
-    document.getElementById("answers").innerHTML = "";
+let db;
 
-    q.options.forEach((option, index) => {
-      const button = document.createElement("button");
-      button.textContent = option;
-      button.onclick = () => answer(index);
-      document.getElementById("answers").appendChild(button);
-    });
+try {
+  db = JSON.parse(localStorage.getItem(KEY)) || initialData;
+} catch(e) {
+  db = initialData;
+}
 
-    answered = false;
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(db));
+}
+
+function player() {
+  return db.players.find(p => p.name === db.current);
+}
+
+function level(xp) {
+  return Math.floor(xp / 100) + 1;
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+function render() {
+  renderPlayer();
+  renderRanking();
+  renderApproved();
+  renderAdmin();
+}
+
+function renderPlayer() {
+  const p = player();
+
+  document.getElementById("playerView").textContent =
+    p ? p.name : "Jogador visitante";
+
+  document.getElementById("avatarView").textContent =
+    p ? p.avatar : "🦸🏿";
+
+  document.getElementById("levelView").textContent =
+    "Nível " + (p ? level(p.xp) : 1);
+
+  document.getElementById("xpView").textContent =
+    p ? p.xp : 0;
+
+  document.getElementById("helpView").textContent =
+    p ? p.helps : 0;
+
+  document.getElementById("moneyView").textContent =
+    p ? p.money.toLocaleString("pt-PT") : 0;
+
+  const xp = p ? p.xp : 0;
+
+  document.getElementById("bar").style.width =
+    (xp % 100) + "%";
+
+  document.getElementById("progressText").textContent =
+    (xp % 100) + " / 100 XP para o próximo nível";
+
+  if(p) {
+    document.getElementById("nickname").value = p.name;
+    document.getElementById("avatar").value = p.avatar;
+    document.getElementById("style").value = p.style;
+  }
+}
+
+function renderRanking() {
+  const sorted = [...db.players].sort(
+    (a,b) => b.money - a.money
+  );
+
+  const leader = sorted[0];
+
+  document.getElementById("leader").textContent =
+    leader ? leader.name : "A definir";
+
+  document.getElementById("leaderValue").textContent =
+    (leader ? leader.money : 0).toLocaleString("pt-PT") + " Kz demo";
+
+  document.getElementById("ranking").innerHTML =
+    sorted.map((p,i) => `
+      <div class="rank">
+        <strong>#${i+1}</strong>
+        <div class="avatar">${p.avatar}</div>
+        <div class="rank-info">
+          <strong>${i===0 ? "👑 " : ""}${escapeHTML(p.name)}</strong>
+          <small>Nível ${level(p.xp)} · ${p.helps} ajudas</small>
+        </div>
+        <strong>${p.money.toLocaleString("pt-PT")} Kz</strong>
+      </div>
+    `).join("");
+}
+
+function renderApproved() {
+  const approved = db.needs.filter(
+    n => n.status === "approved"
+  );
+
+  document.getElementById("approved").innerHTML =
+    approved.map(n => `
+      <article class="card">
+        <p class="gold">APROVADO · DEMO</p>
+        <h3>${escapeHTML(n.name)}</h3>
+        <p>${escapeHTML(n.province)} · ${escapeHTML(n.category)}</p>
+        <p>${escapeHTML(n.message)}</p>
+        <button class="btn" onclick="selectTarget(${n.id})">
+          QUERO AJUDAR
+        </button>
+      </article>
+    `).join("");
+
+  document.getElementById("target").innerHTML =
+    approved.map(n => `
+      <option value="${n.id}">
+        ${escapeHTML(n.name)} — ${escapeHTML(n.category)}
+      </option>
+    `).join("");
+}
+
+function selectTarget(id) {
+  document.getElementById("target").value = id;
+  document.getElementById("helpForm").scrollIntoView({
+    behavior:"smooth"
+  });
+}
+
+document.getElementById("playerForm").onsubmit = function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("nickname").value.trim();
+  let p = db.players.find(
+    x => x.name.toLowerCase() === name.toLowerCase()
+  );
+
+  if(!p) {
+    p = {
+      name,
+      avatar:"",
+      style:"",
+      xp:0,
+      helps:0,
+      money:0
+    };
+    db.players.push(p);
   }
 
-  function answer(index) {
-    if (answered) return;
-    answered = true;
+  p.avatar = document.getElementById("avatar").value;
+  p.style = document.getElementById("style").value;
 
-    if (index === questions[current].correct) {
-      score++;
-      document.getElementById("feedback").textContent =
-        "Muito bem! Resposta correta. ❤️";
-    } else {
-      document.getElementById("feedback").textContent =
-        "Não foi desta vez. Continua a aprender! 💚";
-    }
+  db.current = name;
+  save();
+  render();
 
-    document.querySelectorAll(".answers button").forEach(button => {
-      button.disabled = true;
-      button.style.opacity = "0.65";
-    });
+  alert("Jogador criado! A tua jornada começou.");
+};
 
-    document.getElementById("next").hidden = false;
-    document.getElementById("next").textContent =
-      current === questions.length - 1 ? "Ver resultado" : "Próxima pergunta";
+function logout() {
+  db.current = null;
+  save();
+  render();
+  alert("Sessão demonstrativa terminada.");
+}
+
+document.getElementById("helpForm").onsubmit = function(e) {
+  e.preventDefault();
+
+  const p = player();
+
+  if(!p) {
+    alert("Cria primeiro o teu jogador.");
+    location.hash = "#jogador";
+    return;
   }
 
-  function nextQuestion() {
-    if (current < questions.length - 1) {
-      current++;
-      showQuestion();
-    } else {
-      document.getElementById("question").textContent =
-        "Desafio concluído! Acertaste " + score + " de " + questions.length + " perguntas.";
-      document.getElementById("answers").innerHTML = "";
-      document.getElementById("feedback").textContent =
-        "Obrigado por participares na AURA SOLIDARY! ❤️";
-      document.getElementById("next").hidden = false;
-      document.getElementById("next").textContent = "Jogar novamente";
-      document.getElementById("next").onclick = () => {
-        current = 0;
-        score = 0;
-        document.getElementById("next").onclick = nextQuestion;
-        showQuestion();
-      };
-    }
+  const target = db.needs.find(
+    n => n.id === Number(document.getElementById("target").value)
+      && n.status === "approved"
+  );
+
+  if(!target) {
+    alert("Escolhe uma candidatura aprovada.");
+    return;
   }
+
+  const type = document.getElementById("helpType").value;
+
+  const amount = type.startsWith("Contribuição")
+    ? Math.max(0, Number(document.getElementById("amount").value) || 0)
+    : 0;
+
+  p.xp += 50;
+  p.helps += 1;
+  p.money += amount;
+
+  save();
+  render();
+
+  alert("Ajuda demonstrativa registada! +50 XP. Nenhum pagamento foi realizado.");
+};
+
+document.getElementById("needForm").onsubmit = function(e) {
+  e.preventDefault();
+
+  db.needs.push({
+    id:db.next++,
+    name:document.getElementById("needName").value,
+    province:document.getElementById("province").value,
+    category:document.getElementById("category").value,
+    message:document.getElementById("message").value,
+    status:"pending"
+  });
+
+  save();
+  render();
+  this.reset();
+
+  alert("Candidatura enviada para análise demonstrativa.");
+  location.hash = "#admin";
+};
+
+function renderAdmin() {
+  document.getElementById("adminList").innerHTML =
+    db.needs.map(n => `
+      <div class="candidate">
+        <strong>${escapeHTML(n.name)} — ${escapeHTML(n.province)}</strong>
+        <p>${escapeHTML(n.category)}</p>
+        <p>${escapeHTML(n.message)}</p>
+        <p class="gold">Estado: ${n.status}</p>
+        ${
+          n.status === "pending"
+          ? `
+            <button class="btn" onclick="review(${n.id},'approved')">
+              APROVAR
+            </button>
+            <button class="btn" onclick="review(${n.id},'rejected')">
+              REJEITAR
+            </button>
+          `
+          : ""
+        }
+      </div>
+    `).join("");
+}
+
+function review(id,status) {
+  const n = db.needs.find(x => x.id === id);
+
+  if(n) {
+    n.status = status;
+    save();
+    render();
+    alert("Estado da candidatura atualizado.");
+  }
+}
+
+render();
 </script>
-
 </body>
 </html>
+
 
